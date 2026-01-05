@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Light | A Sky: Children of the Light Invitation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #FFD1DC;
+            --secondary: #AEC6CF;
+            --accent: #FFB347;
+            --accent-gold: #FFD700;
+            --dark: #0F0F1E;
+            --darker: #0A0A14;
+            --light: #F8F7FF;
+            --netflix-red: #E50914;
+            --netflix-dark: #141414;
+            --sky-blue: #87CEEB;
+            --sky-purple: #9B30FF;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 50%, #1A1A2E 100%);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Netflix-style header with improved design */
+        header {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 100%);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            backdrop-filter: blur(10px);
+        }
+        
+        header.scrolled {
+            background: rgba(10, 10, 20, 0.95);
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2.4rem;
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(255, 209, 220, 0.7);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            margin-right: 12px;
+            color: var(--accent-gold);
+            filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+            padding: 8px 0;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--netflix-red), var(--accent));
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Enhanced Hero Section */
+        .hero {
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(159, 89, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 179, 71, 0.1) 0%, transparent 40%),
+                linear-gradient(rgba(10, 10, 20, 0.85), rgba(10, 10, 20, 0.7)),
+                url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4.5rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(255, 209, 220, 0.8);
+            line-height: 1.1;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gentlePulse 3s infinite alternate;
+        }
+        
+        .hero p {
+            font-size: 1.6rem;
+            margin-bottom: 40px;
+            color: var(--light);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+            font-weight: 500;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--netflix-red) 0%, #ff2e2e 100%);
+            color: white;
+            padding: 18px 45px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 10px 25px rgba(229, 9, 20, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s;
+            z-index: -1;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(229, 9, 20, 0.6);
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        .cta-button i {
+            margin-left: 12px;
+            transition: transform 0.3s;
+        }
+        
+        .cta-button:hover i {
+            transform: translateY(2px);
+        }
+        
+        /* Enhanced Invitation Section */
+        .invitation {
+            padding: 120px 0;
+            background: 
+                radial-gradient(circle at 10% 90%, rgba(255, 179, 71, 0.08) 0%, transparent 50%),
+                linear-gradient(rgba(15, 15, 30, 0.9), rgba(15, 15, 30, 0.95)),
+                url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.2rem;
+            margin-bottom: 70px;
+            color: var(--primary);
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 5px;
+            background: linear-gradient(to right, var(--netflix-red), var(--accent));
+            margin: 20px auto 30px;
+            border-radius: 3px;
+            box-shadow: 0 0 10px rgba(255, 179, 71, 0.5);
+        }
+        
+        .invitation-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 60px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .invitation-text {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(26, 26, 46, 0.7);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 209, 220, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s, box-shadow 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .invitation-text::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--netflix-red), var(--accent));
+        }
+        
+        .invitation-text:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+        
+        .invitation-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+        
+        .invitation-text p {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .game-image-container {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            transition: transform 0.5s;
+            border: 2px solid rgba(255, 209, 220, 0.3);
+            position: relative;
+        }
+        
+        .game-image-container:hover {
+            transform: scale(1.03) rotate(1deg);
+        }
+        
+        .game-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .game-image-container:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Enhanced Features Section */
+        .features {
+            padding: 120px 0;
+            background: 
+                radial-gradient(circle at 90% 10%, rgba(135, 206, 235, 0.1) 0%, transparent 50%),
+                linear-gradient(rgba(44, 44, 74, 0.9), rgba(26, 26, 46, 0.95)),
+                url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .feature-card {
+            background: rgba(26, 26, 46, 0.7);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid rgba(255, 209, 220, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+            transform-origin: left;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px);
+            background: rgba(40, 40, 60, 0.8);
+            border-color: rgba(255, 209, 220, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-icon {
+            font-size: 3.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.9rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .feature-card p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        /* Enhanced Final CTA Section */
+        .final-cta {
+            padding: 120px 0;
+            text-align: center;
+            background: 
+                radial-gradient(circle at 50% 30%, rgba(229, 9, 20, 0.15) 0%, transparent 60%),
+                linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)),
+                url('https://images.unsplash.com/photo-1531685250784-7569952593d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        .final-cta h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+            color: var(--primary);
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .final-cta p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            position: relative;
+            z-index: 2;
+            line-height: 1.7;
+        }
+        
+        .heart {
+            color: var(--netflix-red);
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        .romantic-message {
+            font-size: 1.8rem;
+            margin: 40px auto;
+            max-width: 800px;
+            padding: 30px;
+            background: rgba(255, 209, 220, 0.1);
+            border-radius: 15px;
+            border-left: 5px solid var(--netflix-red);
+            font-style: italic;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Enhanced Footer */
+        footer {
+            background: linear-gradient(to top, var(--netflix-dark) 0%, #0a0a0a 100%);
+            padding: 60px 0 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .footer-text {
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .love-note {
+            font-size: 1.4rem;
+            margin-top: 30px;
+            color: var(--primary);
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+            padding: 15px 30px;
+            background: rgba(255, 209, 220, 0.1);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 209, 220, 0.2);
+        }
+        
+        /* Animations */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes gentlePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.9; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.2); }
+            10% { transform: scale(1.1); }
+            15% { transform: scale(1.3); }
+            50% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Responsive Design Improvements */
+        @media (max-width: 1100px) {
+            .hero h1 {
+                font-size: 3.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 2.4rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .header-container {
+                justify-content: center;
+            }
+            
+            .invitation, .features, .final-cta {
+                background-attachment: scroll;
+                padding: 80px 0;
+            }
+            
+            .invitation-text, .game-image-container {
+                min-width: 100%;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .final-cta h2 {
+                font-size: 2.8rem;
+            }
+            
+            .final-cta p {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+            }
+            
+            .feature-card {
+                padding: 30px 20px;
+            }
+            
+            .invitation-text {
+                padding: 30px 20px;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Sky-themed floating elements improvements */
+        .floating-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            animation: floatElement linear forwards;
+        }
+        
+        @keyframes floatElement {
+            to {
+                opacity: 0.7;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--netflix-red), var(--accent));
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #ff2e2e, var(--accent-gold));
+        }
+        
+        /* Loading animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader-content {
+            text-align: center;
+        }
+        
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 5px solid rgba(255, 209, 220, 0.3);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <h2 style="color: var(--primary); margin-top: 20px;">Preparing your Sky adventure...</h2>
+        </div>
+    </div>
+
+    <!-- Netflix-style Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-dove"></i>
+                <span>Sky Together</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#invitation">Invitation</a></li>
+                <li><a href="#features">Why Play Together</a></li>
+                <li><a href="#cta">Let's Fly</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section with Sky Background -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>To my Lady Supreme,</h1>
+            <p>An invitation to join the chancellor in the enchanting world of Sky: Children of the Light</p>
+            <a href="#invitation" class="cta-button">The call of Adventure <i class="fas fa-chevron-down"></i></a>
+        </div>
+    </section>
+
+    <!-- Personal Invitation Section -->
+    <section id="invitation" class="invitation">
+        <div class="container">
+            <h2 class="section-title">My Personal Invitation</h2>
+            <div class="invitation-content">
+                <div class="invitation-text">
+                    <h3>To My Dearest  love,</h3>
+                    <p>I've found a game, and it's open world. We can explore and do so much on it, the gameplay is smooth so si lazima utweak settings, just load and go. Visuals zake zinaa poa as well and I'm pretty excited for it. This is <strong>Sky: Children of the Light</strong>.</p>
+                    <p>I think you might have played it before, but i'ts going to be my first time, and I'd love to play with you. just us two</p>
+                    <p>I've already downloaded it and everything is set up, the game is on steam, just 3GB and we can actually connect ya for real for real😔</p>
+                    <p>Edit ; I'll await your reaching home so we can start if you are up for it😔</p>
+                </div>
+                <div class="game-image-container">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Sky: Children of the Light gameplay image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Play Together Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Why We Should Play Together</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Hold Hands & Fly</h3>
+                    <p>From what I've seen you can only go so far alone, hii game ni game ya teamwork, and since we cant play pamoja just yet, this is the next best thing.</p>
+                </div>
+               
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Make Music Together</h3>
+                    <p>Yes. Ya for real for real. we can actually play instruments for each other, and I can do a mini concert for you🥺. I'll find us the perfect background and everything🫡.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>We will create Memories</h3>
+                    <p>From watching virtual sunsets to exploring hidden realms, we'll create memories that will be just as special as our real ones, and I'll personally refund you if you don't have fun with the experience🫡.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Call to Action -->
+    <section id="cta" class="final-cta">
+        <div class="container">
+            <h2>I would really love to try this with you🫡</h2>
+            <p>Let's make memories together my love</p>
+            <p>So can we pleaseeee🥺🥺🥺 <span class="heart">❤️</span></p>
+            <a href="#" class="cta-button" id="finalCta">Yes! Let's Play Together <i class="fas fa-heart"></i></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Sky Together</div>
+            <p class="footer-text">A personal invitation from my heart to yours. This website was created with love to invite you to share in the magic of Sky: Children of the Light with me.</p>
+            <p class="love-note">I love you more than all the stars in the Sky, to the edge of the universe and beyond <i class="fas fa-heart" style="color: var(--netflix-red); margin-left: 8px;"></i></p>
+        </div>
+    </footer>
+
+    <script>
+        // Improved loading screen
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                // Start animations after loading
+                startFloatingElements();
+            }, 1500);
+        });
+
+        // Improved header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Parallax effect for hero background
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.backgroundPosition = `center ${scrolled * 0.5}px`;
+            }
+        });
+
+        // Enhanced smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    const header = document.getElementById('header');
+                    if (header.classList.contains('menu-open')) {
+                        header.classList.remove('menu-open');
+                    }
+                    
+                    // Smooth scroll
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Enhanced CTA button interaction
+        const finalCta = document.getElementById('finalCta');
+        finalCta.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Create a confetti effect
+            createConfetti();
+            
+            // Show romantic message
+            const message = "My love, I'm so excited! ❤️ I'll send you the download link and we can plan our first adventure in the clouds together. Get ready to fly hand in hand!";
+            
+            // Create a beautiful modal instead of alert
+            showRomanticModal(message);
+        });
+
+        // Create romantic modal
+        function showRomanticModal(message) {
+            // Remove existing modal if present
+            const existingModal = document.querySelector('.romantic-modal');
+            if (existingModal) existingModal.remove();
+            
+            // Create modal
+            const modal = document.createElement('div');
+            modal.className = 'romantic-modal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.85);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999;
+                backdrop-filter: blur(10px);
+            `;
+            
+            // Modal content
+            const modalContent = document.createElement('div');
+            modalContent.style.cssText = `
+                background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(40, 40, 60, 0.95));
+                padding: 50px;
+                border-radius: 20px;
+                text-align: center;
+                max-width: 600px;
+                width: 90%;
+                border: 2px solid rgba(255, 209, 220, 0.3);
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+                position: relative;
+                overflow: hidden;
+            `;
+            
+            // Add decorative elements
+            const modalTopBar = document.createElement('div');
+            modalTopBar.style.cssText = `
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 5px;
+                background: linear-gradient(to right, var(--netflix-red), var(--accent));
+            `;
+            modalContent.appendChild(modalTopBar);
+            
+            // Add close button
+            const closeBtn = document.createElement('button');
+            closeBtn.innerHTML = '<i class="fas fa-times"></i>';
+            closeBtn.style.cssText = `
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                background: transparent;
+                border: none;
+                color: var(--primary);
+                font-size: 1.5rem;
+                cursor: pointer;
+                transition: transform 0.3s;
+            `;
+            closeBtn.addEventListener('click', () => {
+                modal.remove();
+                createHearts();
+            });
+            modalContent.appendChild(closeBtn);
+            
+            // Add icon
+            const icon = document.createElement('div');
+            icon.innerHTML = '<i class="fas fa-heart" style="font-size: 3rem; color: var(--netflix-red); margin-bottom: 20px;"></i>';
+            modalContent.appendChild(icon);
+            
+            // Add message
+            const messageEl = document.createElement('h3');
+            messageEl.textContent = message;
+            messageEl.style.cssText = `
+                color: var(--primary);
+                font-size: 1.8rem;
+                margin-bottom: 30px;
+                line-height: 1.5;
+                font-weight: 600;
+            `;
+            modalContent.appendChild(messageEl);
+            
+            // Add action button
+            const actionBtn = document.createElement('button');
+            actionBtn.textContent = 'Start Our Adventure ❤️';
+            actionBtn.style.cssText = `
+                background: linear-gradient(135deg, var(--netflix-red) 0%, #ff2e2e 100%);
+                color: white;
+                border: none;
+                padding: 15px 40px;
+                font-size: 1.2rem;
+                font-weight: 700;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: all 0.3s;
+                box-shadow: 0 10px 25px rgba(229, 9, 20, 0.4);
+            `;
+            actionBtn.addEventListener('mouseover', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.boxShadow = '0 15px 30px rgba(229, 9, 20, 0.6)';
+            });
+            actionBtn.addEventListener('mouseout', function() {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = '0 10px 25px rgba(229, 9, 20, 0.4)';
+            });
+            actionBtn.addEventListener('click', () => {
+                modal.remove();
+                createHearts();
+                // Simulate sending a message
+                setTimeout(() => {
+                    alert("✨ I've sent you the download link! Check your messages, my love. Let's meet in the clouds soon! ❤️");
+                }, 300);
+            });
+            modalContent.appendChild(actionBtn);
+            
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+            
+            // Add floating hearts in modal
+            createHeartsInModal(modalContent);
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#FFD1DC', '#AEC6CF', '#FFB347', '#FFD700', '#E50914', '#9B30FF'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'floating-element';
+                confetti.style.cssText = `
+                    width: ${Math.random() * 15 + 5}px;
+                    height: ${Math.random() * 15 + 5}px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
+                    left: ${Math.random() * 100}vw;
+                    top: 100vh;
+                    box-shadow: 0 0 10px currentColor;
+                `;
+                
+                confetti.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                confetti.style.animationDelay = `${Math.random() * 0.5}s`;
+                
+                document.body.appendChild(confetti);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // Create floating hearts
+        function createHearts() {
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.cssText = `
+                    position: fixed;
+                    font-size: ${Math.random() * 25 + 15}px;
+                    left: ${Math.random() * 100}vw;
+                    top: 100vh;
+                    opacity: 0.7;
+                    z-index: 9998;
+                    pointer-events: none;
+                `;
+                
+                document.body.appendChild(heart);
+                
+                // Animation
+                const animation = heart.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 0.7 },
+                    { transform: `translateY(-${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => heart.remove();
+            }
+        }
+
+        // Create hearts in modal
+        function createHeartsInModal(container) {
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.cssText = `
+                    position: absolute;
+                    font-size: ${Math.random() * 20 + 10}px;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    opacity: 0.3;
+                    pointer-events: none;
+                `;
+                
+                container.appendChild(heart);
+            }
+        }
+
+        // Create floating Sky-themed elements
+        function startFloatingElements() {
+            setInterval(() => {
+                createFloatingElement();
+            }, 1500);
+        }
+
+        function createFloatingElement() {
+            const types = ['candle', 'cape', 'wing', 'star'];
+            const type = types[Math.floor(Math.random() * types.length)];
+            
+            const element = document.createElement('div');
+            element.className = 'floating-element';
+            
+            // Set style based on type
+            switch(type) {
+                case 'candle':
+                    element.innerHTML = '🕯️';
+                    element.style.fontSize = `${Math.random() * 25 + 15}px`;
+                    element.style.color = '#FFD700';
+                    element.style.filter = 'drop-shadow(0 0 8px rgba(255, 215, 0, 0.7))';
+                    break;
+                case 'cape':
+                    element.innerHTML = '✨';
+                    element.style.fontSize = `${Math.random() * 30 + 20}px`;
+                    element.style.color = '#9B30FF';
+                    break;
+                case 'wing':
+                    element.innerHTML = '🪽';
+                    element.style.fontSize = `${Math.random() * 35 + 20}px`;
+                    element.style.color = '#AEC6CF';
+                    break;
+                case 'star':
+                    element.innerHTML = '⭐';
+                    element.style.fontSize = `${Math.random() * 20 + 10}px`;
+                    element.style.color = '#FFB347';
+                    break;
+            }
+            
+            element.style.left = `${Math.random() * 100}vw`;
+            element.style.top = '100vh';
+            element.style.animationDuration = `${Math.random() * 10 + 10}s`;
+            
+            document.body.appendChild(element);
+            
+            // Remove after animation
+            setTimeout(() => {
+                if (element.parentNode) {
+                    element.remove();
+                }
+            }, 15000);
+        }
+
+        // Add intersection observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.section-title, .feature-card, .invitation-text, .game-image-container').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add cursor trail effect
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.7) { // Only create sometimes
+                const trail = document.createElement('div');
+                trail.style.cssText = `
+                    position: fixed;
+                    width: 6px;
+                    height: 6px;
+                    background: rgba(255, 209, 220, 0.5);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 9997;
+                    left: ${e.clientX}px;
+                    top: ${e.clientY}px;
+                `;
+                
+                document.body.appendChild(trail);
+                
+                // Animate and remove
+                setTimeout(() => {
+                    trail.style.transition = 'all 0.5s';
+                    trail.style.opacity = '0';
+                    trail.style.transform = 'scale(0)';
+                    
+                    setTimeout(() => {
+                        if (trail.parentNode) trail.remove();
+                    }, 500);
+                }, 100);
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add initial animations
+            setTimeout(() => {
+                document.querySelectorAll('.feature-card').forEach((card, index) => {
+                    card.style.animationDelay = `${index * 0.1}s`;
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
